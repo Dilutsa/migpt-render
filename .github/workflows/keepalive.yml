@@ -1,0 +1,14 @@
+name: Render Keepalive
+
+on:
+  schedule:
+    # 每 5 分钟唤醒一次，抵消 GitHub Actions 调度抖动，防止 Render 免费实例 15 分钟休眠
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render service
+        run: curl -fsS --max-time 30 https://migpt-render.onrender.com
