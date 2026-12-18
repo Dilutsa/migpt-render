@@ -16,10 +16,13 @@ export default {
   speaker: {
     // 小米账号数字 ID（不是手机号）
     userId: process.env.MI_USER_ID || "",
-    // 小米账号密码（如已配置 MI_PASS_TOKEN，可留空）
-    password: process.env.MI_PASSWORD || "",
-    // 米家 App 中显示的小爱音箱名称，例如：小爱音箱Play增强版
+    // 小米账号密码（如已配置 MI_PASS_TOKEN，则自动填入占位值以通过 MiGPT 非空校验）
+    password: process.env.MI_PASSWORD || (process.env.MI_PASS_TOKEN ? "unused_when_passtoken_set" : ""),
+    // 米家 App 中显示的小爱音箱名称或设备 DID，例如：570635562
     did: process.env.MI_DID || "",
+    // L05C (小爱音箱 Play 增强版) 官方 MIoT-Spec 专属指令：5-3 为播放文本，5-1 为唤醒
+    ttsCommand: [5, 3],
+    wakeUpCommand: [5, 1],
     // L05C 固件无法准确返回播放状态，必须关闭流式响应
     streamResponse: false,
     // 触发 AI 回答的关键词前缀（喊“小爱同学，请问...”即可触发）
@@ -27,7 +30,7 @@ export default {
     // L05C 不支持免唤醒连续对话，保持为空
     wakeUpKeywords: [],
     exitKeywords: ["闭嘴", "退出"],
-    onAIAsking: ["让我思考一下"],
+    onAIAsking: ["AI 正在思考"],
     onAIReplied: [],
     onAIError: ["啊哦，网络开小差了，稍后再试试吧"],
     checkInterval: 1000,
